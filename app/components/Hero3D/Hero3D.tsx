@@ -54,7 +54,7 @@ const Hero3D: React.FC<Hero3DProps> = ({
             <Canvas
               camera={{
                 position: [0, 8, 15], // Elevated view, good distance
-                fov: 50,
+                fov: 60,
                 near: 0.1,
                 far: 1000,
               }}
@@ -84,6 +84,12 @@ const Hero3D: React.FC<Hero3DProps> = ({
                 color="#a5b4fc"
               />
 
+              <directionalLight
+                position={[10, 10, 10]}
+                intensity={2}
+                color="#3b82f6"
+              />
+
               {/* Rim light for definition */}
               <pointLight
                 position={[0, 15, -10]}
@@ -97,11 +103,6 @@ const Hero3D: React.FC<Hero3DProps> = ({
                 <Preload all />
               </Suspense>
             </Canvas>
-
-            {/* Loading indicator overlay */}
-            <div className="absolute top-4 right-4 text-sm text-gray-400 pointer-events-none bg-black/30 px-3 py-2 rounded-lg backdrop-blur-sm">
-              Drag to rotate • Click for fun!
-            </div>
           </div>
         </div>
       </div>
